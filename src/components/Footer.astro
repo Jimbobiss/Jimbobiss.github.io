@@ -1,0 +1,12 @@
+---
+import { LINKS, SITE } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer wrap">
+	<p>© {year} {SITE.author}</p>
+	<ul>
+		{LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+	</ul>
+	<p class="colophon">Built with Astro. Contour art is drawn by code, seeded from each page.</p>
+</footer>

@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
+import ArticleList from '../components/ArticleList.astro';
+import ContourArt from '../components/ContourArt.astro';
+import FeaturedArticle from '../components/FeaturedArticle.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { LINKS } from '../consts';
+import Base from '../layouts/Base.astro';
+import { seedCode } from '../lib/art';
+import { getArticles, getProjects } from '../lib/content';
+
+const articles = await getArticles();
+const [latest, ...rest] = articles;
+const projects = (await getProjects()).slice(0, 4);
+---
+
+<Base>
+	<section class="hero wrap">
+		<p class="eyebrow" style="--i:0">Engineer · Writer · UK</p>
+		<h1 style="--i:1">I write about software, making things, and what I learn along the way.</h1>
+		<p class="lede" style="--i:2">
+			I'm James, an engineer from the UK. This is where I think out loud about technology, AI, manufacturing and
+			the things I get up to away from a screen.
+		</p>
+	</section>
+
+	<figure class="hero-art">
+		<div class="art-frame">
+			<ContourArt id="hero-contour" seed="james-hearn" width={1920} height={440} cell={10} levels={13} draw="load" />
+		</div>
+		<figcaption class="caption wide">
+			<span>Fig. 01: an imaginary landscape, seed <code id="hero-code">{seedCode('james-hearn')}</code></span>
+			<button type="button" id="redraw" class="text-button">Draw another ↻</button>
+		</figcaption>
+	</figure>
+
+	<section id="writing" class="wrap section" aria-labelledby="writing-heading">
+		<div class="section-head reveal">
+			<h2 id="writing-heading">Writing</h2>
+			{articles.length > 3 && <a href="/writing/">All articles →</a>}
+		</div>
+		{
+			latest ? (
+				<>
+					<FeaturedArticle article={latest} />
+					{rest.length > 0 && <ArticleList articles={rest.slice(0, 5)} />}
+				</>
+			) : (
+				<div class="empty reveal">
+					<p class="empty-title">The first article is on its way</p>
+					<p>Subscribe via <a href="/rss.xml">RSS</a> to hear when it lands.</p>
+				</div>
+			)
+		}
+	</section>
+
+	<section id="projects" class="wrap section" aria-labelledby="projects-heading">
+		<div class="section-head reveal">
+			<h2 id="projects-heading">Projects</h2>
+			{projects.length > 0 && <a href="/projects/">All projects →</a>}
+		</div>
+		<ProjectGrid projects={projects} />
+	</section>
+
+	<section id="about" class="wrap section about reveal" aria-labelledby="about-heading">
+		<Image src={headshot} alt="James Hearn" width={192} height={192} class="avatar" />
+		<div>
+			<h2 id="about-heading">About</h2>
+			<p>
+				I've spent my career as a CAD/CAM engineer, turning designs into instructions machines can cut, and
+				I've been writing code on the side since I was fourteen. Outside work I run, cycle, play some fairly
+				dreadful golf, and I'm working towards my Day Skipper qualification.
+			</p>
+			<ul class="link-row">
+				{LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+			</ul>
+		</div>
+	</section>
+</Base>
+
+<script>
+	import { generateContours, renderContours } from '../lib/art';
+
+	const svg = document.getElementById('hero-contour');
+	const code = document.getElementById('hero-code');
+	const button = document.getElementById('redraw');
+
+	if (svg && code && button) {
+		button.addEventListener('click', () => {
+			const art = generateContours({
+				seed: Math.random().toString(36).slice(2),
+				width: 1920,
+				height: 440,
+				cell: 10,
+				levels: 13,
+			});
+			// New paths pick up the CSS draw-in animation by themselves.
+			svg.innerHTML = renderContours(art);
+			code.textContent = art.code;
+		});
+	}
+</script>

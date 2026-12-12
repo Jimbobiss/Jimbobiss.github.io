@@ -1,0 +1,17 @@
+---
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import Base from '../../layouts/Base.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Things James Hearn has built.">
+	<section class="wrap page-head">
+		<h1>Projects</h1>
+		<p class="lede">Things I've built, and what I learned building them.</p>
+	</section>
+	<section class="wrap section">
+		<ProjectGrid projects={projects} />
+	</section>
+</Base>

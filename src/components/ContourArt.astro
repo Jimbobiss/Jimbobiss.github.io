@@ -1,0 +1,34 @@
+---
+import { generateContours, renderContours } from '../lib/art';
+
+interface Props {
+	seed: string;
+	width: number;
+	height: number;
+	cell?: number;
+	levels?: number;
+	marker?: boolean;
+	/**
+	 * Line weight multiplier. Strokes are in the art's own units, so art drawn
+	 * larger than it is shown needs thicker lines (e.g. 160 wide shown at 72 → 2.2).
+	 */
+	stroke?: number;
+	/** Draw the lines in: on page load, or as the art scrolls into view. */
+	draw?: 'load' | 'scroll';
+	class?: string;
+	id?: string;
+}
+
+const { seed, width, height, cell, levels, marker = true, stroke = 1, draw, class: className, id } = Astro.props;
+const art = generateContours({ seed, width, height, cell, levels });
+---
+
+<svg
+	class:list={['contour', draw && `draw-${draw}`, className]}
+	id={id}
+	style={`--sw:${stroke}`}
+	viewBox={`0 0 ${width} ${height}`}
+	preserveAspectRatio="xMidYMid slice"
+	aria-hidden="true"
+	set:html={renderContours(art, { marker })}
+/>

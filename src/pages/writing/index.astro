@@ -1,0 +1,26 @@
+---
+import ArticleList from '../../components/ArticleList.astro';
+import Base from '../../layouts/Base.astro';
+import { getArticles } from '../../lib/content';
+
+const articles = await getArticles();
+---
+
+<Base title="Writing" description="Articles by James Hearn on software, AI, making things and the outdoors.">
+	<section class="wrap page-head">
+		<h1>Writing</h1>
+		<p class="lede">Articles on software, AI, making physical things and whatever I'm learning at the moment.</p>
+	</section>
+	<section class="wrap section">
+		{
+			articles.length > 0 ? (
+				<ArticleList articles={articles} />
+			) : (
+				<div class="empty reveal">
+					<p class="empty-title">The first article is on its way</p>
+					<p>Subscribe via <a href="/rss.xml">RSS</a> to hear when it lands.</p>
+				</div>
+			)
+		}
+	</section>
+</Base>

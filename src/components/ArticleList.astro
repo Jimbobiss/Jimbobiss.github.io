@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/content';
+import { artTransition } from '../lib/transitions';
+import ContourArt from './ContourArt.astro';
+
+interface Props {
+	articles: CollectionEntry<'writing'>[];
+}
+
+const { articles } = Astro.props;
+---
+
+<ol class="article-list">
+	{
+		articles.map((a) => (
+			<li class="reveal">
+				<a href={`/writing/${a.id}/`} class="article-row">
+					<time datetime={a.data.date.toISOString()}>{formatDate(a.data.date)}</time>
+					<span class="article-row-text">
+						<span class="article-row-title">
+							{a.data.title}
+							{a.data.draft && <span class="draft-badge">Draft</span>}
+						</span>
+						<span class="article-row-desc">{a.data.description}</span>
+					</span>
+					<span class="art-frame article-row-art" style={artTransition(a.id)}>
+						<ContourArt seed={a.id} width={160} height={160} cell={6} levels={9} marker={false} stroke={2.2} draw="scroll" />
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ol>

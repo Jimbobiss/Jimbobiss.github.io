@@ -1,0 +1,38 @@
+---
+const path = Astro.url.pathname;
+const nav = [
+	{ href: '/writing/', label: 'Writing' },
+	{ href: '/projects/', label: 'Projects' },
+	{ href: '/#about', label: 'About' },
+];
+---
+
+<header class="site-header wrap" style="view-transition-name: site-header">
+	<a href="/" class="wordmark">James Hearn</a>
+	<nav aria-label="Main">
+		<ul>
+			{
+				nav.map((item) => (
+					<li>
+						<a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+							{item.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<button type="button" class="theme-toggle" aria-label="Switch between light and dark theme">
+			<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+			<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+		</button>
+	</nav>
+</header>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+	button?.addEventListener('click', () => {
+		const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+		document.documentElement.dataset.theme = next;
+		localStorage.setItem('theme', next);
+	});
+</script>
