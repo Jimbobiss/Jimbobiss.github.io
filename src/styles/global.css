@@ -911,11 +911,16 @@ code {
 	}
 }
 
+/* Scroll-driven rules use longhands only, never the `animation` shorthand:
+   the minifier would fold animation-timeline into the shorthand, and Chrome
+   rejects that form, dropping the rule (and leaving scroll-drawn art hidden). */
 @supports (animation-timeline: view()) {
 	@media (prefers-reduced-motion: no-preference) {
 		/* Content rises into place as it scrolls into view. */
 		.reveal {
-			animation: rise linear both;
+			animation-name: rise;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: view();
 			animation-range: entry 0% entry 80%;
 		}
@@ -928,13 +933,17 @@ code {
 		.draw-scroll path {
 			stroke-dasharray: 1;
 			stroke-dashoffset: 1;
-			animation: draw linear forwards;
+			animation-name: draw;
+			animation-timing-function: linear;
+			animation-fill-mode: forwards;
 			animation-timeline: --art;
 			animation-range: entry calc(var(--l, 0) * 3%) cover calc(35% + var(--l, 0) * 2%);
 		}
 
 		.draw-scroll .c-marker {
-			animation: appear linear both;
+			animation-name: appear;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
 			animation-timeline: --art;
 			animation-range: cover 30% cover 45%;
 		}
