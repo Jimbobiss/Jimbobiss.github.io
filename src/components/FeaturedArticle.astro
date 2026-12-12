@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../lib/content';
+import { artTransition } from '../lib/transitions';
+import ContourArt from './ContourArt.astro';
+
+interface Props {
+	article: CollectionEntry<'writing'>;
+}
+
+const { article } = Astro.props;
+const { title, description, date, tags, cover, coverAlt, draft } = article.data;
+---
+
+<a href={`/writing/${article.id}/`} class="featured">
+	<span class="art-frame featured-art" style={artTransition(article.id)}>
+		{
+			cover ? (
+				<Image src={cover} alt={coverAlt ?? ''} widths={[480, 960]} sizes="(min-width: 900px) 520px, 100vw" />
+			) : (
+				<ContourArt seed={article.id} width={720} height={340} cell={9} draw="scroll" />
+			)
+		}
+	</span>
+	<span class="featured-text reveal">
+		<span class="meta">
+			<span class="meta-accent">Latest</span>
+			<time datetime={date.toISOString()}>{formatDate(date)}</time>
+			<span>{readingTime(article.body)}</span>
+			{draft && <span class="draft-badge">Draft</span>}
+		</span>
+		<span class="featured-title">{title}</span>
+		<span class="featured-desc">{description}</span>
+		{tags.length > 0 && <span class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</span>}
+	</span>
+</a>

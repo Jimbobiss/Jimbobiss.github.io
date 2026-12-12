@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import ContourArt from '../components/ContourArt.astro';
+import { formatDate, readingTime } from '../lib/content';
+import { artTransition } from '../lib/transitions';
+import Base from './Base.astro';
+
+interface Props {
+	entry: CollectionEntry<'writing'> | CollectionEntry<'projects'>;
+	back: { href: string; label: string };
+}
+
+const { entry, back } = Astro.props;
+const { title, description, date, tags, cover, coverAlt, draft } = entry.data;
+const links = 'url' in entry.data ? { url: entry.data.url, repo: entry.data.repo } : undefined;
+---
+
+<Base title={title} description={description} type="article">
+	<article>
+		<header class="wrap article-head">
+			<a href={back.href} class="back">← {back.label}</a>
+			<p class="meta">
+				<time datetime={date.toISOString()}>{formatDate(date)}</time>
+				<span>{readingTime(entry.body)}</span>
+				{draft && <span class="draft-badge">Draft</span>}
+			</p>
+			<h1>{title}</h1>
+			<p class="lede">{description}</p>
+			{tags.length > 0 && <p class="tags">{tags.map((t) => <span class="tag">{t}</span>)}</p>}
+			{
+				links && (links.url || links.repo) && (
+					<p class="link-row">
+						{links.url && <a href={links.url}>Live site ↗</a>}
+						{links.repo && <a href={links.repo}>Source ↗</a>}
+					</p>
+				)
+			}
+		</header>
+
+		<figure class="wide article-cover">
+			<div class="art-frame" style={artTransition(entry.id)}>
+				{
+					cover ? (
+						<Image src={cover} alt={coverAlt ?? ''} widths={[720, 1200, 1800]} sizes="(min-width: 1100px) 1040px, 100vw" />
+					) : (
+						<ContourArt seed={entry.id} width={1200} height={480} cell={10} levels={12} draw="load" />
+					)
+				}
+			</div>
+		</figure>
+
+		<div class="wrap prose">
+			<slot />
+		</div>
+	</article>
+</Base>

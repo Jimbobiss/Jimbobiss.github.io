@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import { getImage } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
+import { SITE } from '../consts';
+
+interface Props {
+	title?: string;
+	description?: string;
+	type?: 'website' | 'article';
+}
+
+const { title, description = SITE.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = await getImage({ src: headshot, width: 600, format: 'jpg' });
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={SITE.title} href={new URL('rss.xml', Astro.site)} />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)" />
+
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={new URL(ogImage.src, Astro.site)} />
+<meta name="twitter:card" content="summary" />
+
+<Font cssVariable="--font-sans" preload />
+<Font cssVariable="--font-display" />
+<Font cssVariable="--font-mono" />
+
+<!-- Set the theme before first paint, so there is no flash. -->
+<script is:inline>
+	(() => {
+		const saved = localStorage.getItem('theme');
+		const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+	})();
+	// Art arriving via a page transition is already drawn: don't redraw it.
+	addEventListener('pagereveal', (e) => {
+		if (e.viewTransition) document.documentElement.classList.add('vt-arrival');
+	});
+</script>

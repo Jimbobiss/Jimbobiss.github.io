@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { artTransition } from '../lib/transitions';
+import ContourArt from './ContourArt.astro';
+
+interface Props {
+	projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+---
+
+{
+	projects.length > 0 ? (
+		<ul class="project-grid">
+			{projects.map((p) => (
+				<li class="reveal">
+					<a href={`/projects/${p.id}/`} class="project-card">
+						<span class="art-frame" style={artTransition(p.id)}>
+							{p.data.cover ? (
+								<Image src={p.data.cover} alt={p.data.coverAlt ?? ''} width={640} />
+							) : (
+								<ContourArt seed={p.id} width={480} height={300} cell={8} levels={9} stroke={1.4} draw="scroll" />
+							)}
+						</span>
+						<span class="project-title">{p.data.title}</span>
+						<span class="project-desc">{p.data.description}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	) : (
+		<div class="empty empty-art reveal">
+			<ContourArt seed="projects-coming-soon" width={720} height={220} cell={10} levels={9} marker={false} draw="scroll" />
+			<div class="empty-inner">
+				<p class="empty-title">Nothing here yet</p>
+				<p>New projects will show up here as I build them.</p>
+			</div>
+		</div>
+	)
+}
