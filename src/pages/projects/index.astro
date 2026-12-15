@@ -2,14 +2,15 @@
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import Base from '../../layouts/Base.astro';
 import { getProjects } from '../../lib/content';
+import { PROJECTS_PAGE } from '../../site';
 
 const projects = await getProjects();
 ---
 
-<Base title="Projects" description="Things James Hearn has built.">
+<Base title={PROJECTS_PAGE.heading} description={PROJECTS_PAGE.description}>
 	<section class="wrap page-head">
-		<h1>Projects</h1>
-		<p class="lede">Things I've built, and what I learned building them.</p>
+		<h1>{PROJECTS_PAGE.heading}</h1>
+		<p class="lede" set:html={PROJECTS_PAGE.intro} />
 	</section>
 	<section class="wrap section">
 		<ProjectGrid projects={projects} />

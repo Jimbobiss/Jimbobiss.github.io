@@ -38,7 +38,7 @@ Any article or project without a `cover` gets a generated contour map, seeded fr
 
 | Path | What |
 | --- | --- |
-| `src/consts.ts` | Site title, description and footer links |
+| `src/site.ts` | All the site's own wording: name, menu, links, home page, page intros, footer, 404 |
 | `src/styles/global.css` | All styles; theme colours are the variables at the top |
 | `src/pages/` | Routes: home, writing, projects, RSS, 404 |
 | `src/layouts/` | Page shell and article layout |

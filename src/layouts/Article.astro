@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import ContourArt from '../components/ContourArt.astro';
 import { formatDate, readingTime } from '../lib/content';
 import { artTransition } from '../lib/transitions';
+import { PROJECTS_PAGE } from '../site';
 import Base from './Base.astro';
 
 interface Props {
@@ -31,8 +32,8 @@ const links = 'url' in entry.data ? { url: entry.data.url, repo: entry.data.repo
 			{
 				links && (links.url || links.repo) && (
 					<p class="link-row">
-						{links.url && <a href={links.url}>Live site ↗</a>}
-						{links.repo && <a href={links.repo}>Source ↗</a>}
+						{links.url && <a href={links.url}>{PROJECTS_PAGE.liveLink}</a>}
+						{links.repo && <a href={links.repo}>{PROJECTS_PAGE.sourceLink}</a>}
 					</p>
 				)
 			}

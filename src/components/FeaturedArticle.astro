@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, readingTime } from '../lib/content';
 import { artTransition } from '../lib/transitions';
+import { WRITING_PAGE } from '../site';
 import ContourArt from './ContourArt.astro';
 
 interface Props {
@@ -25,7 +26,7 @@ const { title, description, date, tags, cover, coverAlt, draft } = article.data;
 	</span>
 	<span class="featured-text reveal">
 		<span class="meta">
-			<span class="meta-accent">Latest</span>
+			<span class="meta-accent">{WRITING_PAGE.latestLabel}</span>
 			<time datetime={date.toISOString()}>{formatDate(date)}</time>
 			<span>{readingTime(article.body)}</span>
 			{draft && <span class="draft-badge">Draft</span>}

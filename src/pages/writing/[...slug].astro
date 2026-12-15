@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import Article from '../../layouts/Article.astro';
 import { getArticles } from '../../lib/content';
+import { WRITING_PAGE } from '../../site';
 
 export async function getStaticPaths() {
 	const articles = await getArticles();
@@ -16,6 +17,6 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Article entry={entry} back={{ href: '/writing/', label: 'All writing' }}>
+<Article entry={entry} back={{ href: '/writing/', label: WRITING_PAGE.backLink }}>
 	<Content />
 </Article>

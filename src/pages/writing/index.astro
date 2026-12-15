@@ -2,14 +2,15 @@
 import ArticleList from '../../components/ArticleList.astro';
 import Base from '../../layouts/Base.astro';
 import { getArticles } from '../../lib/content';
+import { WRITING_PAGE } from '../../site';
 
 const articles = await getArticles();
 ---
 
-<Base title="Writing" description="Articles by James Hearn on software, AI, making things and the outdoors.">
+<Base title={WRITING_PAGE.heading} description={WRITING_PAGE.description}>
 	<section class="wrap page-head">
-		<h1>Writing</h1>
-		<p class="lede">Articles on software, AI, making physical things and whatever I'm learning at the moment.</p>
+		<h1>{WRITING_PAGE.heading}</h1>
+		<p class="lede" set:html={WRITING_PAGE.intro} />
 	</section>
 	<section class="wrap section">
 		{
@@ -17,8 +18,8 @@ const articles = await getArticles();
 				<ArticleList articles={articles} />
 			) : (
 				<div class="empty reveal">
-					<p class="empty-title">The first article is on its way</p>
-					<p>Subscribe via <a href="/rss.xml">RSS</a> to hear when it lands.</p>
+					<p class="empty-title">{WRITING_PAGE.emptyTitle}</p>
+					<p set:html={WRITING_PAGE.emptyText} />
 				</div>
 			)
 		}

@@ -5,7 +5,7 @@ import ArticleList from '../components/ArticleList.astro';
 import ContourArt from '../components/ContourArt.astro';
 import FeaturedArticle from '../components/FeaturedArticle.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
-import { LINKS } from '../consts';
+import { HOME, LINKS, WRITING_PAGE } from '../site';
 import Base from '../layouts/Base.astro';
 import { seedCode } from '../lib/art';
 import { getArticles, getProjects } from '../lib/content';
@@ -17,12 +17,9 @@ const projects = (await getProjects()).slice(0, 4);
 
 <Base>
 	<section class="hero wrap">
-		<p class="eyebrow" style="--i:0">Engineer · Writer · UK</p>
-		<h1 style="--i:1">I write about software, making things, and what I learn along the way.</h1>
-		<p class="lede" style="--i:2">
-			I'm James, an engineer from the UK. This is where I think out loud about technology, AI, manufacturing and
-			the things I get up to away from a screen.
-		</p>
+		<p class="eyebrow" style="--i:0">{HOME.eyebrow}</p>
+		<h1 style="--i:1">{HOME.headline}</h1>
+		<p class="lede" style="--i:2" set:html={HOME.intro} />
 	</section>
 
 	<figure class="hero-art">
@@ -30,15 +27,15 @@ const projects = (await getProjects()).slice(0, 4);
 			<ContourArt id="hero-contour" seed="james-hearn" width={1920} height={440} cell={10} levels={13} draw="load" />
 		</div>
 		<figcaption class="caption wide">
-			<span>Fig. 01: an imaginary landscape, seed <code id="hero-code">{seedCode('james-hearn')}</code></span>
-			<button type="button" id="redraw" class="text-button">Draw another ↻</button>
+			<span>{HOME.artCaption} <code id="hero-code">{seedCode('james-hearn')}</code></span>
+			<button type="button" id="redraw" class="text-button">{HOME.redrawButton}</button>
 		</figcaption>
 	</figure>
 
 	<section id="writing" class="wrap section" aria-labelledby="writing-heading">
 		<div class="section-head reveal">
-			<h2 id="writing-heading">Writing</h2>
-			{articles.length > 3 && <a href="/writing/">All articles →</a>}
+			<h2 id="writing-heading">{HOME.writingHeading}</h2>
+			{articles.length > 3 && <a href="/writing/">{HOME.allWritingLink}</a>}
 		</div>
 		{
 			latest ? (
@@ -48,8 +45,8 @@ const projects = (await getProjects()).slice(0, 4);
 				</>
 			) : (
 				<div class="empty reveal">
-					<p class="empty-title">The first article is on its way</p>
-					<p>Subscribe via <a href="/rss.xml">RSS</a> to hear when it lands.</p>
+					<p class="empty-title">{WRITING_PAGE.emptyTitle}</p>
+					<p set:html={WRITING_PAGE.emptyText} />
 				</div>
 			)
 		}
@@ -57,21 +54,17 @@ const projects = (await getProjects()).slice(0, 4);
 
 	<section id="projects" class="wrap section" aria-labelledby="projects-heading">
 		<div class="section-head reveal">
-			<h2 id="projects-heading">Projects</h2>
-			{projects.length > 0 && <a href="/projects/">All projects →</a>}
+			<h2 id="projects-heading">{HOME.projectsHeading}</h2>
+			{projects.length > 0 && <a href="/projects/">{HOME.allProjectsLink}</a>}
 		</div>
 		<ProjectGrid projects={projects} />
 	</section>
 
 	<section id="about" class="wrap section about reveal" aria-labelledby="about-heading">
-		<Image src={headshot} alt="James Hearn" width={192} height={192} class="avatar" />
+		<Image src={headshot} alt={HOME.photoAlt} width={192} height={192} class="avatar" />
 		<div>
-			<h2 id="about-heading">About</h2>
-			<p>
-				I've spent my career as a CAD/CAM engineer, turning designs into instructions machines can cut, and
-				I've been writing code on the side since I was fourteen. Outside work I run, cycle, play some fairly
-				dreadful golf, and I'm working towards my Day Skipper qualification.
-			</p>
+			<h2 id="about-heading">{HOME.aboutHeading}</h2>
+			<p set:html={HOME.about} />
 			<ul class="link-row">
 				{LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
 			</ul>
